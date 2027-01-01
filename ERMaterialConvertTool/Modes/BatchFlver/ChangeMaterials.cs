@@ -72,6 +72,7 @@ public static partial class BatchFlver
             PromptPlus.WriteLine($"Processing {filteredDict.Count} FLVERs...");
             EditFlver.ChangeMaterial(filteredDict, mats.First(), mergedBank, erBank, groupBy, true, ref matDecisionKeep,
                 ref matNameKeep);
+            Program.SaveFlvers(filteredDict, true);
         }
 
         return true;

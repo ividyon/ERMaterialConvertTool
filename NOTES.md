@@ -1,4 +1,2 @@
-* Added a utility tool for fixing wrong tangents in FLVER meshes, addressing subtle but significant lighting errors on all custom models.
-  * Wrong tangents are present in every single custom mesh imported into ELDEN RING prior to FbxImporter v1.12.0, unless it was directly ported over from another FromSoftware game without modifying the FLVER vertex data.
-  * The tool must only be run on the affected meshes (ones which were imported via external tools), not any original vanilla meshes in the FLVER, as that will break their lighting.
-  * The tool works on BND and FLVER files and does not make backups.
+* Fixed an issue where certain bulk converting options didn't actually save their results into the files.
+* Added an option on single FLVERs to select arbitrary materials and convert them all to a single material. Useful for placeholders to preview ported models in-game before committing to individually choosing each material on a fresh copy.

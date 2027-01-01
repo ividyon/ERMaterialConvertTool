@@ -21,6 +21,11 @@ ERMaterialConvertTool is built using the following licensed works:
 
 ## Changelog
 
+### 1.1.3.0
+
+* Fixed an issue where certain bulk converting options didn't actually save their results into the files.
+* Added an option on single FLVERs to select arbitrary materials and convert them all to a single material. Useful for placeholders to preview ported models in-game before committing to individually choosing each material on a fresh copy.
+
 ### 1.1.2.0
 
 * Added a utility tool for fixing wrong tangents in FLVER meshes, addressing subtle but significant lighting errors on all custom models.

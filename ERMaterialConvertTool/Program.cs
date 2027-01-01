@@ -90,7 +90,7 @@ class Program
         return FLVER2.Read(filePath);
     }
 
-    internal static void SaveFlvers(Dictionary<string, FLVER2> flvers, bool prompt)
+    internal static void SaveFlvers(IDictionary<string, FLVER2> flvers, bool prompt)
     {
         if (prompt)
         {

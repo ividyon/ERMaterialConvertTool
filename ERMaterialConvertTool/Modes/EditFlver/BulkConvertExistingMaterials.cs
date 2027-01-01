@@ -1,4 +1,5 @@
 ﻿using PPlus;
+using SoulsAssetPipeline.FLVERImporting;
 using SoulsFormats;
 
 namespace ERMaterialConvertTool.Modes;
@@ -33,6 +34,11 @@ public static partial class EditFlver
         }).ToList();
 
         var diff = materials.Count - matchingMaterials.Count;
+        if (!matchingMaterials.Any())
+        {
+            PromptPlus.KeyPress($"No materials were found to have matching ER shaders, aborting.");
+            return false;
+        }
         if (diff > 0)
         {
             PromptPlus.WriteLine($"{diff} materials do not have a matching ER shader.");

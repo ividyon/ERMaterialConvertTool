@@ -30,16 +30,16 @@ public static partial class EditFlver
 
     public static bool ChangeMaterial(FLVER2 flver, string filePath, FLVER2.Material srcMaterial,
         FLVER2MaterialInfoBank srcMatInfoBank, FLVER2MaterialInfoBank tarMatInfoBank, GroupBy groupMode, bool auto,
-        ref MatNameDecision mtdDecisionKeep, ref string? nameKeep)
+        ref MatNameDecision mtdDecisionKeep, ref string? nameKeep, FLVER2MaterialInfoBank.MaterialDef? tarMatDef = null)
     {
         Dictionary<string, FLVER2> dict = new() { { filePath, flver } };
         return ChangeMaterial(dict, srcMaterial, srcMatInfoBank, tarMatInfoBank, groupMode, auto, ref mtdDecisionKeep,
-            ref nameKeep);
+            ref nameKeep, tarMatDef);
     }
 
     public static bool ChangeMaterial(Dictionary<string, FLVER2> flvers, FLVER2.Material srcMaterial,
         FLVER2MaterialInfoBank srcMatInfoBank, FLVER2MaterialInfoBank tarMatInfoBank, GroupBy groupMode, bool auto,
-        ref MatNameDecision mtdDecisionKeep, ref string? nameKeep)
+        ref MatNameDecision mtdDecisionKeep, ref string? nameKeep, FLVER2MaterialInfoBank.MaterialDef? tarMatDef = null)
     {
         if (flvers.Count > 1 && groupMode == GroupBy.Single)
         {
@@ -162,7 +162,12 @@ public static partial class EditFlver
         var originalMatDef =
             srcMatInfoBank.MaterialDefs.Values.FirstOrDefault(d =>
                 d.MTD.Equals(mtd, StringComparison.CurrentCultureIgnoreCase));
-        if (originalMatDef != null)
+        bool ask = false;
+        if (tarMatDef != null)
+        {
+            tempMatDef = tarMatDef;
+        }
+        else if (originalMatDef != null)
         {
             var matchDef = tarMatInfoBank.MaterialDefs.Values
                 .Where(d => d.Shader != null &&
@@ -197,9 +202,7 @@ public static partial class EditFlver
             //     return false;
             // }
         }
-
-        bool ask = false;
-        if (tempMatDef == null)
+        else if (tempMatDef == null)
         {
             var select = PromptPlus
                 .Select<FLVER2MaterialInfoBank.MaterialDef>(
